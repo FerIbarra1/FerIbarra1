@@ -27,6 +27,14 @@ I build backend systems where being wrong is expensive: payments, lending, and t
 
 I started in TypeScript and NestJS and now lead teams on Java and Spring Boot too. What I care about stays the same: explicit domain boundaries, ports and adapters, transactions that actually roll back, messages that don't get lost when a consumer dies mid-flight, and an audit trail you can hand to a regulator.
 
+<div align="center">
+
+| **4+ years** | **53** | **11** | **19** |
+|:---:|:---:|:---:|:---:|
+| shipping to production | payment strategies behind one dispatcher | NestJS microservices, hexagonal architecture | certifications |
+
+</div>
+
 ---
 
 ## Currently
@@ -158,19 +166,6 @@ Around payments: policy administration with document review flows on S3, asynchr
 | Git + GitHub: edición actualizada | | |
 
 </details>
-
----
-
-## GitHub
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Feribarra1&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&bg_color=12121C&title_color=8B7BFF&icon_color=8B7BFF&text_color=EDEDF5&border_radius=12" />
-  <img src="https://github-readme-stats.vercel.app/api?username=Feribarra1&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&bg_color=FFFFFF&title_color=5B45E6&icon_color=5B45E6&text_color=55556E&border_radius=12" alt="Fernando Ibarra's GitHub stats" height="170" />
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Feribarra1&layout=compact&hide_border=true&langs_count=8&bg_color=12121C&title_color=8B7BFF&text_color=EDEDF5&border_radius=12" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Feribarra1&layout=compact&hide_border=true&langs_count=8&bg_color=FFFFFF&title_color=5B45E6&text_color=55556E&border_radius=12" alt="Most used languages" height="170" />
-</picture>
 
 ---
 
