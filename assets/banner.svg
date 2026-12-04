@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1584" height="396" viewBox="0 0 1584 396" role="img" aria-label="Fernando Ibarra — Tech Lead · Backend &amp; Full Stack">
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#FFFFFF" fill-opacity="0.07"/></pattern>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="28" stdDeviation="28" flood-color="#8B7BFF" flood-opacity="0.35"/></filter>
+    <style>
+      .sans{font-family:Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+      .mono{font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    </style>
+  </defs>
+  <rect width="1584" height="396" fill="#0A0A12"/>
+  <rect width="1584" height="396" fill="url(#dots)"/>
+  <g transform="translate(-70 -20) scale(4.48)" opacity="0.05" fill="none" stroke="#EDEDF5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="22,16 6,32 22,48"/><line x1="81" y1="12" x2="70" y2="52"/><polyline points="92,16 108,32 92,48"/>
+    <g fill="#EDEDF5" stroke="none"><rect x="31" y="14" width="6" height="36"/><rect x="31" y="14" width="19" height="6"/><rect x="31" y="29" width="15" height="5.5"/><rect x="55" y="25" width="6" height="25"/><rect x="55" y="14" width="6" height="6"/></g>
+  </g>
+  <text x="400" y="100" class="mono" font-size="16" font-weight="500" fill="#8B7BFF">// tech lead · backend &amp; full stack</text>
+  <text x="396" y="182" class="sans" font-size="72" font-weight="600" letter-spacing="-3" fill="#EDEDF5">Fernando Ibarra</text>
+  <text x="400" y="232" class="sans" font-size="24" fill="#A3A3BD">I build the backends behind payments,</text>
+  <text x="400" y="264" class="sans" font-size="24" fill="#A3A3BD">lending and real-world operations.</text>
+  <text x="400" y="312" class="mono" font-size="16" font-weight="500" fill="#EDEDF5">github.com/Feribarra1  <tspan fill="#8B7BFF">/</tspan>  feribarra.dev</text>
+  <g transform="translate(1042 70)" filter="url(#glow)">
+    <rect width="470" height="258" rx="18" fill="#12121C" stroke="#272739"/>
+    <line x1="0" y1="42" x2="470" y2="42" stroke="#272739"/>
+    <circle cx="22" cy="21" r="5.5" fill="#FF5F57"/><circle cx="40" cy="21" r="5.5" fill="#FEBC2E"/><circle cx="58" cy="21" r="5.5" fill="#28C840"/>
+    <text x="454" y="26" text-anchor="end" class="mono" font-size="12.5" fill="#A3A3BD">fer.ts</text>
+    <g class="mono" font-size="17" fill="#EDEDF5">
+      <text x="22" y="82"><tspan fill="#8B7BFF">const</tspan> fer = {</text>
+      <text x="42" y="112">role: <tspan fill="#7CB8FF">'Tech Lead'</tspan>,</text>
+      <text x="42" y="142">company: <tspan fill="#7CB8FF">'Rocket Code'</tspan>,</text>
+      <text x="42" y="172">stack: [<tspan fill="#7CB8FF">'NestJS'</tspan>, <tspan fill="#7CB8FF">'Spring'</tspan>, <tspan fill="#7CB8FF">'Next.js'</tspan>],</text>
+      <text x="42" y="202">based: <tspan fill="#7CB8FF">'Hermosillo, MX'</tspan>,</text>
+      <text x="22" y="232">};</text>
+    </g>
+    <rect x="47" y="216" width="9" height="19" fill="#8B7BFF"/>
+  </g>
+</svg>
