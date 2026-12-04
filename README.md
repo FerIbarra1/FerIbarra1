@@ -1,82 +1,68 @@
+<p align="center">
+  <img src="./assets/banner.svg" alt="Fernando Ibarra — Tech Lead · Backend & Full Stack" width="100%" />
+</p>
+
 <div align="center">
 
 # Fernando Ibarra
 
-**Senior Backend Engineer**
+**Tech Lead · Senior Backend Engineer**
 
-Distributed systems · Payment engines · Multi-tenant platforms
+Distributed systems · Payments & lending · Multi-tenant platforms
 
 <sub>Hermosillo, Sonora, México · Remote</sub>
 
 <br/>
 
+[![Portfolio](https://img.shields.io/badge/feribarra.dev-8B7BFF?style=flat-square&logo=googlechrome&logoColor=white)](https://feribarra.dev)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/feribarra1/)
-[![Email](https://img.shields.io/badge/fernandooibarra@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:fernandooibarra@gmail.com)
-[![Portfolio](https://img.shields.io/badge/feribarra.dev-006166?style=flat-square&logo=googlechrome&logoColor=white)](https://feribarra.dev)
-[![Résumé](https://img.shields.io/badge/Résumé-PDF-14171B?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://feribarra.dev/cv/fernando-ibarra-cv-en.pdf)
+[![Email](https://img.shields.io/badge/fernandooibarra@gmail.com-1A1A27?style=flat-square&logo=gmail&logoColor=white)](mailto:fernandooibarra@gmail.com)
+[![Résumé](https://img.shields.io/badge/Résumé-PDF-5B45E6?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://feribarra.dev/cv/fernando-ibarra-cv-en.pdf)
 
 </div>
 
 ---
 
-I build backend systems where being wrong is expensive. Most of my work is payment flows, service-to-service messaging, and the unglamorous part of both: keeping data consistent when several services and several databases are involved in one transaction.
+I build backend systems where being wrong is expensive: payments, lending, and the unglamorous part of both — keeping data consistent when several services and several databases take part in one business transaction.
 
-Four years in, mostly Node.js, TypeScript and NestJS. I care about architecture that survives contact with production — explicit domain boundaries, ports and adapters, transactions that actually roll back, and messages that don't get lost when a consumer dies mid-flight.
+I started in TypeScript and NestJS and now lead teams on Java and Spring Boot too. What I care about stays the same: explicit domain boundaries, ports and adapters, transactions that actually roll back, messages that don't get lost when a consumer dies mid-flight, and an audit trail you can hand to a regulator.
 
 ---
 
 ## Currently
 
-**Senior Backend Developer** at [Rocket Code](https://therocketcode.com/en) — I work across the commercial area of Centro de Seguros, the insurance platform behind Liverpool and Suburbia.
+**Tech Lead** at [Rocket Code](https://therocketcode.com/en), engaged with **Pink Elephant** for **Quálitas**, one of Mexico's largest insurers.
 
-Day to day that means a fleet of NestJS microservices, RabbitMQ between them, Redis and BullMQ for async work, and Prisma over SQL Server. The interesting problems are rarely the features; they're the race conditions, the reconciliation when a gateway charges but the local write fails, and the legacy business rules nobody documented.
+- **SICRED — digital lending, end to end.** A platform to originate, review, approve and disburse loans to the insurer's sales network: digital file with e-signature, identity verification and consent-based credit bureau checks, with full traceability for audit. The goal is to take a process that runs 3–21 days on paper and email down to under 24 hours.
+- **SGCG — government accounts management.** Account administration plus a workflow automation engine with alerts, reporting and audit packages.
+
+Java 21 · Spring Boot · Spring Security (OAuth2/JWT) · Angular · Oracle · Liquibase · OpenAPI · Terraform · Google Cloud · GitHub Actions
+
+<sub>Both are private client projects, so this is what they solve, not how they're built.</sub>
 
 ---
 
 ## Featured work
 
-### The commercial core of Centro de Seguros
+### The commercial core of an insurance platform for Liverpool and Suburbia
 
-I work across the commercial area of an insurance platform serving **Liverpool and Suburbia** — twelve NestJS microservices, a React SPA and three Python workers, covering quoting, policy issuance, renewals, cancellations, payments, reporting and document handling.
+<sub>Rocket Code → Promass · Senior Backend Developer · Nov 2025 – Nov 2026</sub>
 
-The payment engine is the piece I'd point at. It exposes **4 entry methods** (`pos`, `link`, `formulario`, `confirmar-informacion`) across **18 product domains** — autos, six motorcycle variants, six renewal flows, complementary coverages — implemented as **48 concrete strategies** registered in four factories, each one a `PaymentStrategyPort` carrying its own `method` and `domain`.
+I worked across the commercial area of a multi-tenant insurance platform serving **Liverpool and Suburbia**: a fleet of 11 NestJS microservices, a React SPA and Python workers covering quoting, policy issuance, renewals, cancellations, payments, reporting and document handling.
 
-Beyond payments, the work spans:
-
-**Policy administration** — issuance, cancellations, renewals, offline procedures and SKU handling, including document uploads to S3 with a review flow.
-
-**Reporting** — report requests dispatched over RabbitMQ to Python workers that query Redash, generate CSV or XLSX, upload to S3 and publish a completion event back, which the service turns into a pre-signed download link delivered by email.
-
-**Notifications** — an email consumer plus HubSpot integration and payment-audit records.
+The payment engine is the piece I'd point at: **53 strategies — 4 payment methods across 18 product domains** (auto, motorcycle variants, renewals, complementary coverages), each one behind a single port, registered in factories and resolved by one dispatcher.
 
 Three things I'd call out technically:
 
-**Two doors, one pipeline.** Payments arrive either over REST or as an RPC message on `nova.payment.process.queue`. Both converge on the same service, so a payment behaves identically however it was triggered. The RPC path resolves a request-scoped service manually and replies on `replyTo` with the original `correlationId` intact.
+**Two doors, one pipeline.** Payments arrive over REST or as an RPC message on RabbitMQ. Both converge on the same service, so a payment behaves identically however it was triggered, and the RPC path replies with the original `correlationId` intact.
 
-**Database-per-tenant, resolved from the JWT.** Rather than migrating a shared legacy schema, the tenant is read from the token (`unidad` → `tenant` → `provider`, with a normalisation pass for legacy login-api claims) and used to select the Prisma client. Nine schemas, eleven clients, chosen per request.
+**Database-per-tenant, resolved from the JWT.** Instead of migrating a shared legacy schema, the tenant is read from the token and used to pick the Prisma client per request, over SQL Server.
 
-**Consistency under failure.** Idempotency keys written *before* the upstream call so a charge can always be reconciled; a transactional context propagated through `AsyncLocalStorage` so writes join the ambient transaction without threading a client through every signature; a card antifraud layer (SHA3-512 hashes, consecutive-failure and distinct-card limits); and a RabbitMQ client with exponential backoff, three retries and a dead-letter exchange.
+**Consistency under failure.** Idempotency keys written *before* the upstream call so every charge can be reconciled; a transactional context propagated through `AsyncLocalStorage`; card antifraud limits; and a RabbitMQ client with exponential backoff, retries and a dead-letter exchange.
 
-<details>
-<summary><b>Supporting numbers</b> — counted from the source, not estimated</summary>
+Around payments: policy administration with document review flows on S3, asynchronous report generation delivered as pre-signed links, and email notifications.
 
-<br/>
-
-| | |
-|---|---|
-| Microservices in the platform | 12 NestJS services, 1 React SPA, 3 Python workers |
-| Payment strategies | 48 concrete classes across 4 factories |
-| Payment methods × product domains | 4 × 18 |
-| Prisma schemas (payment service) | 9 schemas, 11 clients |
-| RabbitMQ topology | 6 exchanges, 10 queues, RPC with `correlationId` |
-| Keycloak realms | 6, one per tenant |
-| Frontend | React 19 SPA — ~470 routes |
-
-</details>
-
-<br/>
-
-> **Scope note.** This is a team project. I work across the commercial area — payments, policy administration, reporting and document handling — but I didn't build the platform alone, and the numbers above are counts from the codebase rather than claims of authorship.
+> **Scope note.** This is a team project. I worked on payments, policy administration, reporting and document handling — I didn't build the platform alone.
 
 ---
 
@@ -84,15 +70,25 @@ Three things I'd call out technically:
 
 | Role | Company | Period |
 |---|---|---|
-| **Senior Backend Developer** | Rocket Code | Nov 2025 – Present |
+| **Tech Lead** | Rocket Code · for Pink Elephant / Quálitas | Oct 2026 – Present |
+| **Senior Backend Developer** | Rocket Code · for Promass | Nov 2025 – Nov 2026 |
 | **Full Stack Developer** | INOWU Development | Dec 2023 – Nov 2025 |
 | **React Native Team Lead** | IGRTEC | Sep 2023 – Dec 2024 |
+| **React Native Developer** (internship) | IGRTEC | May 2023 – Sep 2023 |
 
-**Rocket Code** — Backend services in Node.js, TypeScript and NestJS inside a microservices architecture. Designed and evolved service boundaries for scalability and maintainability. Built inter-service communication over RabbitMQ with async processing and `correlationId` propagation. Developed and integrated payment-processing services, connecting new microservices to existing backends. Reverse-engineered legacy business logic to guarantee new implementations preserved established behaviour. Modelled persistence with Prisma over SQL Server, including transactional atomicity in payment flows. Containerised services with Docker across environments.
+<details>
+<summary><b>Details</b></summary>
+<br/>
 
-**INOWU Development** — Full-stack delivery with React, Next.js, NestJS and PostgreSQL for national and international clients. Built and maintained responsive web applications and REST APIs. Modernised existing systems, including integration between legacy platforms and new web frontends. Implemented synchronisation between legacy Firebird systems and cloud platforms via automated processes, triggers and backend services. Also handled infrastructure: backend and frontend servers, databases, Redis and mail services.
+**Rocket Code — Tech Lead.** Technical lead for SICRED and SGCG: architecture on Java 21, Spring Boot, Oracle and Angular with an OpenAPI contract shared across teams; identity verification, e-signature and credit bureau integrations; infrastructure as code on Google Cloud; discovery, ADRs and UAT with the client.
 
-**IGRTEC** — Led a team building cross-platform mobile applications in React Native. Set development standards and code organisation practices, reviewed code, and supported the team through feature delivery. Drove improvements to performance, stability and maintainability. Coordinated workflows through Git.
+**Rocket Code — Senior Backend Developer.** NestJS microservices with Clean Architecture, hexagonal architecture and DDD. Payment domain, RabbitMQ messaging with `correlationId` propagation, Prisma over SQL Server with database-per-tenant and atomic payment transactions, Redis and BullMQ for async work, Keycloak, Docker. Reverse-engineered undocumented legacy business rules so new services preserved existing behavior.
+
+**INOWU Development.** Full-stack delivery with React, Next.js, NestJS and PostgreSQL for national and international clients. Synchronization between legacy Firebird systems and cloud platforms through automated processes, triggers and backend services. Also ran the infrastructure: servers, databases, Redis and mail.
+
+**IGRTEC.** Joined as a React Native developer and was promoted to lead the mobile department: development standards, code reviews, performance and stability work, Git workflow.
+
+</details>
 
 ---
 
@@ -100,30 +96,29 @@ Three things I'd call out technically:
 
 | Project | What it is | Stack |
 |---|---|---|
-| **[Votométrica](https://www.votometrica.com)** | Real-time vote counting. Digitises tally sheets, validates them with OCR, and maps results with periodic refresh. | Next.js · TypeScript · TypeORM · PostgreSQL · Leaflet |
-| **[WFacturas](https://wfacturas.com)** | CFDI invoicing and stamping with a dashboard, self-invoicing and stamp plans, kept current with SAT requirements. | Next.js · TypeScript · Node.js · PostgreSQL |
-| **[VR VideoRemixes](https://videoremixespacks.com)** | Subscription platform for browsing and downloading video-remix packs, with account migration and plan management. | Next.js · NestJS · Redis · Prisma · AWS S3 |
-| **[RealDeal JC](https://www.realdealjc.com)** | Collectibles and toys e-commerce with a dynamic catalogue and a fast purchase path. | Next.js · TypeScript · Stripe · MongoDB |
-| **[Entrify](https://www.entrify.mx)** | Physical access management with dynamic QR codes and identity verification, for residential and corporate sites. | Next.js · TypeScript · SASS |
+| **[Punto Textil Mayoreo](https://app.pstextil.com)** | Wholesale apparel store plus the operations consoles behind it: warehouse, delivery, cashier, in-store tablet kiosk, wall screens and DTF printing, synced in real time with the stores' ERP. Freelance, in production. | NestJS · Next.js 16 · PostgreSQL · Prisma · Socket.IO · Docker |
+| **[Votométrica](https://www.votometrica.com)** | Real-time electoral intelligence: tally sheets digitized and validated with OCR, results mapped by electoral section. | Next.js · TypeScript · TypeORM · PostgreSQL · Leaflet |
+| **[VR Remixes Pack](https://videoremixespacks.com)** | Subscription record pool for DJs: audio, video remixes and karaoke, with browser and FTP downloads within plan quotas. | Next.js · NestJS · Redis · Prisma · AWS S3 |
+| **[WFacturas](https://wfacturas.com)** | Mexican e-invoicing (CFDI) and stamping with a dashboard, self-invoicing and stamp plans. | Next.js · TypeScript · Node.js · PostgreSQL |
+| **[RealDeal](https://www.realdealjc.com)** | Multi-country marketplace with a dynamic catalogue and a fast purchase path. | Next.js · TypeScript · Stripe · MongoDB |
+| **[Entrify](https://www.entrify.mx)** | Physical access control with dynamic QR codes and identity verification for residential and corporate sites. | Next.js · TypeScript · SASS |
 
 ---
 
 ## Stack
 
-**Backend** — Node.js · NestJS · Express · REST APIs · Microservices · WebSockets
+**Backend** — Node.js · NestJS · Java 21 · Spring Boot · Spring Security · Express · REST · OpenAPI · WebSockets
 
-**Architecture** — Clean Architecture · Ports & Adapters · DDD · RabbitMQ · Redis · BullMQ · asynchronous messaging · RPC with `correlationId`
+**Architecture** — Clean Architecture · Ports & Adapters · DDD · multi-tenancy · event-driven · RabbitMQ · Redis · BullMQ
 
-**Data** — SQL Server · PostgreSQL · MongoDB · Prisma · TypeORM
+**Data** — PostgreSQL · SQL Server · Oracle · MongoDB · Firebird · Prisma · TypeORM · Liquibase
 
-**Frontend** — React · Next.js · React Native · TypeScript · Tailwind CSS · shadcn/ui · TanStack Query · Zustand · React Router · React Hook Form · Zod
+**Frontend** — React · Next.js · Angular · React Native · TypeScript · Tailwind CSS · shadcn/ui · TanStack Query · Zustand · React Hook Form · Zod
 
-**DevOps & tooling** — Docker · Git · GitLab CI · Sentry · NPM · PNPM
-
-**Integrations** — Payment gateways · legacy systems · third-party APIs · Keycloak · OpenAI API · Firebase
+**Cloud & DevOps** — Docker · Google Cloud · Terraform · GitHub Actions · GitLab CI · Keycloak · Linux
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,nodejs,nestjs,express,react,nextjs,tailwind,prisma,postgres,mongodb,redis,rabbitmq,docker,git,gitlab,linux&theme=light" alt="TypeScript, JavaScript, Node.js, NestJS, Express, React, Next.js, Tailwind, Prisma, PostgreSQL, MongoDB, Redis, RabbitMQ, Docker, Git, GitLab, Linux" />
+  <img src="https://skillicons.dev/icons?i=ts,nodejs,nestjs,java,spring,react,nextjs,angular,tailwind,prisma,postgres,mongodb,redis,rabbitmq,docker,gcp,terraform,githubactions,linux&theme=dark" alt="TypeScript, Node.js, NestJS, Java, Spring, React, Next.js, Angular, Tailwind, Prisma, PostgreSQL, MongoDB, Redis, RabbitMQ, Docker, Google Cloud, Terraform, GitHub Actions, Linux" />
 </p>
 
 ---
@@ -169,24 +164,24 @@ Three things I'd call out technically:
 ## GitHub
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=FerIbarra1&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&bg_color=0D1012&title_color=2AA5AA&icon_color=2AA5AA&text_color=C9CDD2&border_radius=8" />
-  <img src="https://github-readme-stats.vercel.app/api?username=FerIbarra1&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&bg_color=FBFCFE&title_color=006166&icon_color=006166&text_color=53575C&border_radius=8" alt="Fernando Ibarra's GitHub stats" height="170" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Feribarra1&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&bg_color=12121C&title_color=8B7BFF&icon_color=8B7BFF&text_color=EDEDF5&border_radius=12" />
+  <img src="https://github-readme-stats.vercel.app/api?username=Feribarra1&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&bg_color=FFFFFF&title_color=5B45E6&icon_color=5B45E6&text_color=55556E&border_radius=12" alt="Fernando Ibarra's GitHub stats" height="170" />
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=FerIbarra1&layout=compact&hide_border=true&langs_count=8&bg_color=0D1012&title_color=2AA5AA&text_color=C9CDD2&border_radius=8" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=FerIbarra1&layout=compact&hide_border=true&langs_count=8&bg_color=FBFCFE&title_color=006166&text_color=53575C&border_radius=8" alt="Most used languages" height="170" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Feribarra1&layout=compact&hide_border=true&langs_count=8&bg_color=12121C&title_color=8B7BFF&text_color=EDEDF5&border_radius=12" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Feribarra1&layout=compact&hide_border=true&langs_count=8&bg_color=FFFFFF&title_color=5B45E6&text_color=55556E&border_radius=12" alt="Most used languages" height="170" />
 </picture>
 
 ---
 
 ## Education
 
-**Ingeniería en Sistemas Computacionales** — Tecnológico Nacional de México, Campus Hermosillo
-<sub>Ago 2017 – Dic 2024 · Hermosillo, Sonora, México</sub>
+**Ingeniería en Sistemas Computacionales** (Computer Systems Engineering) — Tecnológico Nacional de México, Campus Hermosillo
+<sub>Aug 2017 – Dec 2024 · Graduated · Hermosillo, Sonora, México</sub>
 
-**Languages** — Spanish (native) · English (professional working proficiency)
+**Languages** — Spanish (native) · English (basic professional proficiency)
 
 <div align="center">
 <br/>
-<sub>Open to backend and full-stack roles, remote or based in México.</sub>
+<sub>Open to remote backend, full-stack and tech lead roles with teams in Canada and North America.</sub>
 </div>
