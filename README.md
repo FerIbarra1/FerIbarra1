@@ -6,18 +6,19 @@
 
 # Fernando Ibarra
 
-**Tech Lead · Senior Backend Engineer**
+**Tech Lead · Senior Full Stack Engineer**
 
 Distributed systems · Payments & lending · Multi-tenant platforms
 
-<sub>Hermosillo, Sonora, México · Remote</sub>
+<sub>Hermosillo, Sonora, México · Remote · Available for freelance projects</sub>
 
 <br/>
 
-[![Portfolio](https://img.shields.io/badge/feribarra.dev-8B7BFF?style=flat-square&logo=googlechrome&logoColor=white)](https://feribarra.dev)
+[![Portfolio](https://img.shields.io/badge/feribarra.dev-8B7BFF?style=flat-square&logo=googlechrome&logoColor=white)](https://www.feribarra.dev/en/)
+[![Services](https://img.shields.io/badge/Freelance_services-5B45E6?style=flat-square&logo=googlechrome&logoColor=white)](https://www.feribarra.dev/en/services/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/feribarra1/)
 [![Email](https://img.shields.io/badge/fernandooibarra@gmail.com-1A1A27?style=flat-square&logo=gmail&logoColor=white)](mailto:fernandooibarra@gmail.com)
-[![Résumé](https://img.shields.io/badge/Résumé-PDF-5B45E6?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://feribarra.dev/cv/fernando-ibarra-cv-en.pdf)
+[![Résumé](https://img.shields.io/badge/Résumé-PDF-5B45E6?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://www.feribarra.dev/cv/fernando-ibarra-cv-en.pdf)
 
 </div>
 
@@ -29,9 +30,9 @@ I started in TypeScript and NestJS and now lead teams on Java and Spring Boot to
 
 <div align="center">
 
-| **4+ years** | **53** | **11** | **19** |
+| **3+ years** | **47** | **12** | **19** |
 |:---:|:---:|:---:|:---:|
-| shipping to production | payment strategies behind one dispatcher | NestJS microservices, hexagonal architecture | certifications |
+| shipping to production | payment strategies behind one port | NestJS microservices, hexagonal architecture | certifications |
 
 </div>
 
@@ -54,11 +55,11 @@ Java 21 · Spring Boot · Spring Security (OAuth2/JWT) · Angular · Oracle · L
 
 ### The commercial core of an insurance platform for Liverpool and Suburbia
 
-<sub>Rocket Code → Promass · Senior Backend Developer · Nov 2025 – Nov 2026</sub>
+<sub>Rocket Code → Promass · Senior Full Stack Developer · Nov 2025 – Nov 2026</sub>
 
-I worked across the commercial area of a multi-tenant insurance platform serving **Liverpool and Suburbia**: a fleet of 11 NestJS microservices, a React SPA and Python workers covering quoting, policy issuance, renewals, cancellations, payments, reporting and document handling.
+I worked across the commercial area of a multi-tenant insurance platform serving **Liverpool and Suburbia** (department-store chains with stores across Mexico): a fleet of 12 NestJS microservices, a React 19 web app and Python workers covering quoting, policy issuance, renewals, cancellations, payments, reporting and document handling.
 
-The payment engine is the piece I'd point at: **53 strategies — 4 payment methods across 18 product domains** (auto, motorcycle variants, renewals, complementary coverages), each one behind a single port, registered in factories and resolved by one dispatcher.
+The payment engine is the piece I'd point at: **47 strategies — 4 payment methods across 18 product domains** (auto, motorcycle variants, renewals, complementary coverages), each one behind a single port and registered in a factory per payment method.
 
 Three things I'd call out technically:
 
@@ -70,7 +71,7 @@ Three things I'd call out technically:
 
 Around payments: policy administration with document review flows on S3, asynchronous report generation delivered as pre-signed links, and email notifications.
 
-> **Scope note.** This is a team project. I worked on payments, policy administration, reporting and document handling — I didn't build the platform alone.
+> **Scope note.** This is a team project. I worked on payments, policy administration, procedures, reporting and document handling, on both the backend and the React frontend — I didn't build the platform alone.
 
 ---
 
@@ -79,7 +80,7 @@ Around payments: policy administration with document review flows on S3, asynchr
 | Role | Company | Period |
 |---|---|---|
 | **Tech Lead** | Rocket Code · for Pink Elephant / Quálitas | Oct 2026 – Present |
-| **Senior Backend Developer** | Rocket Code · for Promass | Nov 2025 – Nov 2026 |
+| **Senior Full Stack Developer** | Rocket Code · for Promass | Nov 2025 – Nov 2026 |
 | **Full Stack Developer** | INOWU Development | Dec 2023 – Nov 2025 |
 | **React Native Team Lead** | IGRTEC | Sep 2023 – Dec 2024 |
 | **React Native Developer** (internship) | IGRTEC | May 2023 – Sep 2023 |
@@ -90,7 +91,7 @@ Around payments: policy administration with document review flows on S3, asynchr
 
 **Rocket Code — Tech Lead.** Technical lead for SICRED and SGCG: architecture on Java 21, Spring Boot, Oracle and Angular with an OpenAPI contract shared across teams; identity verification, e-signature and credit bureau integrations; infrastructure as code on Google Cloud; discovery, ADRs and UAT with the client.
 
-**Rocket Code — Senior Backend Developer.** NestJS microservices with Clean Architecture, hexagonal architecture and DDD. Payment domain, RabbitMQ messaging with `correlationId` propagation, Prisma over SQL Server with database-per-tenant and atomic payment transactions, Redis and BullMQ for async work, Keycloak, Docker. Reverse-engineered undocumented legacy business rules so new services preserved existing behavior.
+**Rocket Code — Senior Full Stack Developer.** NestJS microservices with Clean Architecture, hexagonal architecture and DDD, plus the React 19 web app (Vite, React Query, Zustand). Payment domain, RabbitMQ messaging with `correlationId` propagation, Prisma over SQL Server with database-per-tenant and atomic payment transactions, Redis and BullMQ for async work, Keycloak, Docker. Reverse-engineered undocumented legacy business rules so new services preserved existing behavior.
 
 **INOWU Development.** Full-stack delivery with React, Next.js, NestJS and PostgreSQL for national and international clients. Synchronization between legacy Firebird systems and cloud platforms through automated processes, triggers and backend services. Also ran the infrastructure: servers, databases, Redis and mail.
 
@@ -178,5 +179,5 @@ Around payments: policy administration with document review flows on S3, asynchr
 
 <div align="center">
 <br/>
-<sub>Open to remote backend, full-stack and tech lead roles with teams in Canada and North America.</sub>
+<sub>Open to remote backend, full-stack and tech lead roles with teams in Canada and North America, and to freelance projects.</sub>
 </div>
